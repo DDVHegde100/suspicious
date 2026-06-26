@@ -1,0 +1,203 @@
+{
+  "ClassName": "Folder",
+  "Children": [
+    {
+      "Name": "Modules",
+      "ClassName": "Folder",
+      "Children": [
+        {
+          "Name": "PlazaModule",
+          "ClassName": "Model",
+          "Attributes": {
+            "DistrictName": "Plaza",
+            "ModuleId": "plaza_01"
+          },
+          "Children": [
+            {
+              "Name": "DistrictZone",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "Transparency": 0.9,
+                "Size": [80, 20, 80],
+                "Position": [0, 10, 0],
+                "Color": [0.4, 0.6, 0.9]
+              }
+            },
+            {
+              "Name": "Landmarks",
+              "ClassName": "Folder",
+              "Children": [
+                {
+                  "Name": "CentralStatue",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Anchored": true,
+                    "Size": [4, 8, 4],
+                    "Position": [0, 4, 0],
+                    "Color": [0.7, 0.7, 0.7]
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "Fountains",
+              "ClassName": "Folder",
+              "Children": [
+                {
+                  "Name": "MainFountain",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Anchored": true,
+                    "Size": [6, 2, 6],
+                    "Position": [15, 1, 0],
+                    "Color": [0.3, 0.5, 0.8]
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "SpawnPoints",
+              "ClassName": "Folder",
+              "Children": [
+                {
+                  "Name": "Spawn1",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "Transparency": 1,
+                    "Size": [4, 1, 4],
+                    "Position": [-10, 1, -10]
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "Interactables",
+              "ClassName": "Folder",
+              "Children": [
+                {
+                  "Name": "VendingMachine",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Anchored": true,
+                    "Size": [2, 4, 2],
+                    "Position": [-15, 2, 5],
+                    "Color": [0.8, 0.2, 0.2]
+                  },
+                  "Attributes": {
+                    "SideActivityId": "vending_snack"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "ParkModule",
+          "ClassName": "Model",
+          "Attributes": {
+            "DistrictName": "Park",
+            "ModuleId": "park_01"
+          },
+          "Children": [
+            {
+              "Name": "DistrictZone",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "Transparency": 0.9,
+                "Size": [100, 20, 100],
+                "Position": [120, 10, 0],
+                "Color": [0.3, 0.7, 0.3]
+              }
+            },
+            {
+              "Name": "Trees",
+              "ClassName": "Folder",
+              "Children": [
+                {
+                  "Name": "Tree1",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Anchored": true,
+                    "Size": [3, 10, 3],
+                    "Position": [110, 5, -10],
+                    "Color": [0.2, 0.5, 0.2]
+                  }
+                },
+                {
+                  "Name": "Tree2",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Anchored": true,
+                    "Size": [3, 10, 3],
+                    "Position": [130, 5, 10],
+                    "Color": [0.2, 0.5, 0.2]
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "Benches",
+              "ClassName": "Folder",
+              "Children": [
+                {
+                  "Name": "Bench1",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Anchored": true,
+                    "Size": [4, 1, 2],
+                    "Position": [120, 1, 5],
+                    "Color": [0.5, 0.3, 0.1]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "LibraryModule",
+          "ClassName": "Model",
+          "Attributes": {
+            "DistrictName": "Library",
+            "ModuleId": "library_01"
+          },
+          "Children": [
+            {
+              "Name": "DistrictZone",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "Transparency": 0.9,
+                "Size": [60, 25, 60],
+                "Position": [-120, 12, 0],
+                "Color": [0.6, 0.5, 0.3]
+              }
+            },
+            {
+              "Name": "Landmarks",
+              "ClassName": "Folder",
+              "Children": [
+                {
+                  "Name": "LibraryEntrance",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Anchored": true,
+                    "Size": [8, 6, 2],
+                    "Position": [-120, 3, -20],
+                    "Color": [0.5, 0.4, 0.3]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
