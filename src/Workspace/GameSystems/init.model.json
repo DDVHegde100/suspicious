@@ -1,0 +1,57 @@
+{
+  "ClassName": "Folder",
+  "Children": [
+    {
+      "Name": "MeetingTable",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [10, 1, 6],
+        "Position": [0, 0.5, -50],
+        "Color": [0.4, 0.3, 0.2]
+      }
+    },
+    {
+      "Name": "SecurityRoom",
+      "ClassName": "Model",
+      "Children": [
+        {
+          "Name": "Room",
+          "ClassName": "Part",
+          "Properties": {
+            "Anchored": true,
+            "Size": [12, 8, 12],
+            "Position": [50, 4, -50],
+            "Color": [0.2, 0.2, 0.25]
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CCTVCameras",
+      "ClassName": "Folder",
+      "Children": [
+        {
+          "Name": "Camera_Plaza",
+          "ClassName": "Part",
+          "Properties": {
+            "Anchored": true,
+            "Size": [1, 1, 1],
+            "Position": [0, 15, 20],
+            "Color": [0.1, 0.1, 0.1]
+          }
+        },
+        {
+          "Name": "Camera_Park",
+          "ClassName": "Part",
+          "Properties": {
+            "Anchored": true,
+            "Size": [1, 1, 1],
+            "Position": [120, 15, 20],
+            "Color": [0.1, 0.1, 0.1]
+          }
+        }
+      ]
+    }
+  ]
+}
