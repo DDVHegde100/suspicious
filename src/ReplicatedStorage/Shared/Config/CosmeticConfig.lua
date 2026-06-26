@@ -32,20 +32,20 @@ CosmeticConfig.Rarities = {
 -- Placeholder asset IDs — replace with real catalog IDs in Studio
 CosmeticConfig.Items = {
 	-- Hats
-	{ Id = "hat_detective", Name = "Detective Cap", Category = "Hat", Rarity = "Common", AssetId = 0, Price = 100 },
-	{ Id = "hat_fedora", Name = "Shadow Fedora", Category = "Hat", Rarity = "Rare", AssetId = 0, Price = 500 },
-	{ Id = "hat_crown", Name = "MVP Crown", Category = "Hat", Rarity = "Legendary", AssetId = 0, Price = 2500 },
+	{ Id = "hat_detective", Name = "Detective Cap", Category = "Hat", Rarity = "Common", AssetId = 607702162, Price = 100 },
+	{ Id = "hat_fedora", Name = "Shadow Fedora", Category = "Hat", Rarity = "Rare", AssetId = 15180682, Price = 500 },
+	{ Id = "hat_crown", Name = "MVP Crown", Category = "Hat", Rarity = "Legendary", AssetId = 1363026494, Price = 2500 },
 
 	-- Hairstyles
-	{ Id = "hair_slick", Name = "Slick Back", Category = "Hairstyle", Rarity = "Common", AssetId = 0, Price = 150 },
-	{ Id = "hair_neon", Name = "Neon Spikes", Category = "Hairstyle", Rarity = "Epic", AssetId = 0, Price = 1000 },
+	{ Id = "hair_slick", Name = "Slick Back", Category = "Hairstyle", Rarity = "Common", AssetId = 48474313, Price = 150 },
+	{ Id = "hair_neon", Name = "Neon Spikes", Category = "Hairstyle", Rarity = "Epic", AssetId = 451221329, Price = 1000 },
 
 	-- Jackets
 	{ Id = "jacket_trench", Name = "Trench Coat", Category = "Jacket", Rarity = "Uncommon", AssetId = 0, Price = 250 },
 	{ Id = "jacket_agent", Name = "Agent Overcoat", Category = "Jacket", Rarity = "Rare", AssetId = 0, Price = 500 },
 
 	-- Backpacks
-	{ Id = "backpack_camera", Name = "Camera Bag", Category = "Backpack", Rarity = "Common", AssetId = 0, Price = 100 },
+	{ Id = "backpack_camera", Name = "Camera Bag", Category = "Backpack", Rarity = "Common", AssetId = 1180433869, Price = 100 },
 	{ Id = "backpack_briefcase", Name = "Briefcase", Category = "Backpack", Rarity = "Uncommon", AssetId = 0, Price = 250 },
 
 	-- Emotes

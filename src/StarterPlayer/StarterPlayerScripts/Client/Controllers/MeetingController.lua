@@ -1,11 +1,15 @@
 --[[
-	MeetingController — client-side meeting UI and vote handling.
+	MeetingController — meeting overlay + vote panel during voting phase.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Theme = require(ReplicatedStorage.Shared.UI.Theme)
+local UIKit = require(ReplicatedStorage.Shared.UI/UIKit)
 local RemoteRegistry = require(ReplicatedStorage.Shared.Network.RemoteRegistry)
 
-local MeetingController = {}
+local MeetingController = {
+	_overlay = nil,
+}
 
 function MeetingController:Init() end
 
@@ -14,7 +18,14 @@ function MeetingController:Start()
 		self:_showMeetingUI(data)
 	end)
 
+	RemoteRegistry.get("RoundStateChanged").OnClientEvent:Connect(function(state)
+		if state.Phase == "Voting" then
+			self:_showVotePanel()
+		end
+	end)
+
 	RemoteRegistry.get("MeetingResults").OnClientEvent:Connect(function(result)
+		self:_hideOverlay()
 		self:_showResults(result)
 	end)
 
@@ -23,62 +34,130 @@ function MeetingController:Start()
 	end)
 end
 
+function MeetingController:_hideOverlay()
+	if self._overlay then
+		self._overlay:Destroy()
+		self._overlay = nil
+	end
+end
+
 function MeetingController:_showMeetingUI(data: { any })
-	local player = game.Players.LocalPlayer
-	local gui = player.PlayerGui:FindFirstChild("SuspiciousHUD")
+	local gui = game.Players.LocalPlayer.PlayerGui:FindFirstChild("SuspiciousHUD")
 	if not gui then return end
 
-	local overlay = Instance.new("Frame")
-	overlay.Name = "MeetingOverlay"
-	overlay.Size = UDim2.new(1, 0, 1, 0)
-	overlay.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-	overlay.BackgroundTransparency = 0.5
-	overlay.Parent = gui
+	self:_hideOverlay()
+	local overlay = UIKit.createPanel({
+		Name = "MeetingOverlay",
+		Size = UDim2.new(1, 0, 1, 0),
+		Position = UDim2.new(0, 0, 0, 0),
+		Parent = gui,
+		Transparency = 0.35,
+	})
+	overlay.BackgroundColor3 = Theme.Colors.Background
+	overlay.ZIndex = 20
+	self._overlay = overlay
 
-	local label = Instance.new("TextLabel")
-	label.Size = UDim2.new(0, 500, 0, 80)
-	label.Position = UDim2.new(0.5, -250, 0.3, 0)
-	label.BackgroundTransparency = 0.2
-	label.BackgroundColor3 = Color3.fromRGB(40, 20, 60)
-	label.TextColor3 = Color3.fromRGB(255, 255, 255)
-	label.Font = Enum.Font.GothamBold
-	label.TextSize = 24
-	label.Text = "🚨 EMERGENCY MEETING\nCalled by Player " .. tostring(data.CallerId)
-	label.Parent = overlay
+	UIKit.createLabel({
+		Text = "🚨 emergency meeting",
+		Size = UDim2.new(0, 500, 0, 40),
+		Position = UDim2.new(0.5, -250, 0.25, 0),
+		Parent = overlay,
+		Font = Theme.Fonts.Title,
+		TextSize = 26,
+		Color = Theme.Colors.Danger,
+	}).TextXAlignment = Enum.TextXAlignment.Center
+
+	UIKit.createLabel({
+		Name = "MeetingSubtext",
+		Text = "discuss who seems suspicious...",
+		Size = UDim2.new(0, 500, 0, 30),
+		Position = UDim2.new(0.5, -250, 0.32, 0),
+		Parent = overlay,
+		TextSize = 14,
+		Color = Theme.Colors.TextMuted,
+	}).TextXAlignment = Enum.TextXAlignment.Center
 
 	task.delay(data.Duration or 60, function()
-		if overlay.Parent then
-			label.Text = "🗳️ VOTING TIME — Click a player to vote"
+		local sub = overlay:FindFirstChild("MeetingSubtext")
+		if sub and sub:IsA("TextLabel") then
+			sub.Text = "voting started — pick someone to eject"
 		end
 	end)
+end
 
-	task.delay((data.Duration or 60) + (data.VotingDuration or 30), function()
-		overlay:Destroy()
+function MeetingController:_showVotePanel()
+	local overlay = self._overlay
+	if not overlay then return end
+
+	local existing = overlay:FindFirstChild("VoteList")
+	if existing then existing:Destroy() end
+
+	local list = Instance.new("ScrollingFrame")
+	list.Name = "VoteList"
+	list.Size = UDim2.new(0, 320, 0, 280)
+	list.Position = UDim2.new(0.5, -160, 0.42, 0)
+	list.BackgroundTransparency = 0.3
+	list.BackgroundColor3 = Theme.Colors.Surface
+	list.ScrollBarThickness = 4
+	list.Parent = overlay
+	UIKit.addCorner(list)
+
+	local layout = Instance.new("UIListLayout")
+	layout.Padding = UDim.new(0, 6)
+	layout.Parent = list
+
+	local localPlayer = game.Players.LocalPlayer
+	for _, other in game.Players:GetPlayers() do
+		if other ~= localPlayer then
+			UIKit.createButton({
+				Text = "vote: " .. other.DisplayName,
+				Size = UDim2.new(1, -12, 0, 36),
+				Parent = list,
+				Color = Theme.Colors.BackgroundLight,
+				OnClick = function()
+					RemoteRegistry.get("RequestVote"):FireServer(other.UserId)
+					self:_hideOverlay()
+				end,
+			})
+		end
+	end
+
+	UIKit.createButton({
+		Text = "skip vote",
+		Size = UDim2.new(1, -12, 0, 36),
+		Parent = list,
+		Color = Theme.Colors.SurfaceHover,
+		OnClick = function()
+			RemoteRegistry.get("RequestVote"):FireServer(localPlayer.UserId)
+			self:_hideOverlay()
+		end,
+	})
+
+	task.defer(function()
+		list.CanvasSize = UDim2.new(0, 0, 0, layout.AbsoluteContentSize.Y + 8)
 	end)
 end
 
 function MeetingController:_showResults(result: { any })
-	local player = game.Players.LocalPlayer
-	local gui = player.PlayerGui:FindFirstChild("SuspiciousHUD")
+	local gui = game.Players.LocalPlayer.PlayerGui:FindFirstChild("SuspiciousHUD")
 	if not gui then return end
 
-	local toast = Instance.new("TextLabel")
-	toast.Size = UDim2.new(0, 400, 0, 50)
-	toast.Position = UDim2.new(0.5, -200, 0.5, 0)
-	toast.BackgroundTransparency = 0.2
-	toast.BackgroundColor3 = result.WasAgent and Color3.fromRGB(40, 80, 40) or Color3.fromRGB(80, 40, 40)
-	toast.TextColor3 = Color3.fromRGB(255, 255, 255)
-	toast.Font = Enum.Font.GothamBold
-	toast.TextSize = 18
+	local toast = UIKit.createPanel({
+		Size = UDim2.new(0, 420, 0, 56),
+		Position = UDim2.new(0.5, -210, 0.5, -28),
+		Parent = gui,
+	})
+	toast.BackgroundColor3 = result.WasAgent and Color3.fromRGB(30, 70, 45) or Color3.fromRGB(70, 30, 35)
+	toast.ZIndex = 30
 
-	if result.EjectedPlayerId then
-		toast.Text = result.WasAgent
-			and "✅ Agent ejected!"
-			or "❌ Innocent ejected..."
-	else
-		toast.Text = "No one was ejected (tie/skip)"
-	end
-	toast.Parent = gui
+	UIKit.createLabel({
+		Text = if result.EjectedPlayerId
+			then (result.WasAgent and "✓ agent ejected" or "✗ innocent ejected")
+			else "no ejection (tie)",
+		Parent = toast,
+		Font = Theme.Fonts.Heading,
+		TextSize = 18,
+	}).TextXAlignment = Enum.TextXAlignment.Center
 
 	task.delay(5, function()
 		toast:Destroy()
@@ -86,20 +165,23 @@ function MeetingController:_showResults(result: { any })
 end
 
 function MeetingController:_showAccusationResult(result: { any })
-	local player = game.Players.LocalPlayer
-	local gui = player.PlayerGui:FindFirstChild("SuspiciousHUD")
+	local gui = game.Players.LocalPlayer.PlayerGui:FindFirstChild("SuspiciousHUD")
 	if not gui then return end
 
-	local toast = Instance.new("TextLabel")
-	toast.Size = UDim2.new(0, 400, 0, 40)
-	toast.Position = UDim2.new(0.5, -200, 0.4, 0)
-	toast.BackgroundTransparency = 0.2
-	toast.BackgroundColor3 = result.Success and Color3.fromRGB(40, 80, 40) or Color3.fromRGB(80, 40, 40)
-	toast.TextColor3 = Color3.fromRGB(255, 255, 255)
-	toast.Font = Enum.Font.GothamBold
-	toast.TextSize = 16
-	toast.Text = result.Success and "Correct accusation!" or "Wrong accusation!"
-	toast.Parent = gui
+	local toast = UIKit.createPanel({
+		Size = UDim2.new(0, 360, 0, 44),
+		Position = UDim2.new(0.5, -180, 0.4, 0),
+		Parent = gui,
+	})
+	toast.BackgroundColor3 = result.Success and Color3.fromRGB(30, 70, 45) or Color3.fromRGB(70, 30, 35)
+	toast.ZIndex = 25
+
+	UIKit.createLabel({
+		Text = result.Success and "correct accusation!" or "wrong accusation...",
+		Parent = toast,
+		Font = Theme.Fonts.Heading,
+		TextSize = 16,
+	}).TextXAlignment = Enum.TextXAlignment.Center
 
 	task.delay(4, function()
 		toast:Destroy()

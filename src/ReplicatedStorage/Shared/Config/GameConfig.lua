@@ -8,10 +8,29 @@ local Constants = require(script.Parent.Constants)
 local GameConfig = {}
 
 -- Lobby & matchmaking
+GameConfig.TestMode = true -- set false before live publish; allows 1-player test lobbies
 GameConfig.MinPlayers = 8
 GameConfig.MaxPlayers = 12
 GameConfig.LobbyCountdown = 15
 GameConfig.IntermissionDuration = 10
+
+--- Returns effective minimum players (1 in test mode).
+--- @return number
+function GameConfig.getMinPlayers(): number
+	if GameConfig.TestMode then
+		return 1
+	end
+	return GameConfig.MinPlayers
+end
+
+--- Returns lobby countdown duration.
+--- @return number
+function GameConfig.getLobbyCountdown(): number
+	if GameConfig.TestMode then
+		return 5
+	end
+	return GameConfig.LobbyCountdown
+end
 
 -- Round timing
 GameConfig.RoundDuration = 480 -- 8 minutes

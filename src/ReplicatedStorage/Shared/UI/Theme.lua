@@ -2,25 +2,27 @@
 	UITheme — centralized color palette and typography for all Suspicious UI.
 ]]
 
+local Palette = require(script.Parent.Parent.Map.ColorPalette)
+
 local Theme = {}
 
 Theme.Colors = {
-	Background = Color3.fromRGB(12, 14, 22),
-	BackgroundLight = Color3.fromRGB(22, 26, 38),
-	Surface = Color3.fromRGB(30, 34, 50),
-	SurfaceHover = Color3.fromRGB(40, 46, 64),
-	Primary = Color3.fromRGB(255, 180, 60),
+	Background = Palette.Slate900,
+	BackgroundLight = Palette.Slate800,
+	Surface = Palette.Slate700,
+	SurfaceHover = Color3.fromRGB(50, 58, 78),
+	Primary = Palette.Amber,
 	PrimaryDark = Color3.fromRGB(200, 130, 30),
-	Accent = Color3.fromRGB(120, 180, 255),
-	Success = Color3.fromRGB(80, 200, 120),
-	Danger = Color3.fromRGB(230, 80, 80),
-	Warning = Color3.fromRGB(255, 200, 80),
+	Accent = Palette.Teal,
+	Success = Color3.fromRGB(72, 200, 120),
+	Danger = Color3.fromRGB(235, 85, 85),
+	Warning = Palette.AmberSoft,
 	Text = Color3.fromRGB(240, 242, 248),
-	TextMuted = Color3.fromRGB(160, 165, 180),
-	TextDark = Color3.fromRGB(20, 22, 30),
-	Agent = Color3.fromRGB(200, 80, 80),
-	Civilian = Color3.fromRGB(80, 160, 255),
-	Border = Color3.fromRGB(55, 60, 80),
+	TextMuted = Palette.Slate300,
+	TextDark = Palette.Slate900,
+	Agent = Color3.fromRGB(220, 90, 90),
+	Civilian = Palette.Teal,
+	Border = Color3.fromRGB(55, 65, 88),
 }
 
 Theme.RarityColors = {
@@ -28,7 +30,7 @@ Theme.RarityColors = {
 	Uncommon = Color3.fromRGB(80, 200, 100),
 	Rare = Color3.fromRGB(80, 140, 255),
 	Epic = Color3.fromRGB(180, 90, 255),
-	Legendary = Color3.fromRGB(255, 190, 50),
+	Legendary = Palette.Amber,
 }
 
 Theme.Fonts = {
@@ -39,9 +41,9 @@ Theme.Fonts = {
 }
 
 Theme.Sizes = {
-	CornerRadius = UDim.new(0, 10),
-	Padding = UDim.new(0, 12),
-	HeaderHeight = 48,
+	CornerRadius = UDim.new(0, 12),
+	Padding = UDim.new(0, 14),
+	HeaderHeight = 52,
 }
 
 return Theme

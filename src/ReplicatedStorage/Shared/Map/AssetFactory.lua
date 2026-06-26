@@ -5,6 +5,10 @@
 
 local AssetFactory = {}
 
+local Palette = require(script.Parent.ColorPalette)
+local PropDetail = require(script.Parent.PropDetail)
+local MeshLibrary = require(script.Parent.MeshLibrary)
+
 export type PartProps = {
 	Name: string?,
 	Size: Vector3?,
@@ -65,59 +69,78 @@ function AssetFactory.createModel(name: string, primary: Part, parent: Instance?
 	return model
 end
 
---- Creates a street lamp.
+--- Creates a street lamp with ornate detail and warm light.
 --- @param position Vector3
 --- @param parent Instance
 --- @return Model
 function AssetFactory.createStreetLamp(position: Vector3, parent: Instance): Model
+	local loaded = MeshLibrary.tryLoadModel(MeshLibrary.Ids.StreetLamp, parent)
+	if loaded then
+		if loaded.PrimaryPart then
+			loaded:PivotTo(CFrame.new(position + Vector3.new(0, 4, 0)))
+		end
+		PropDetail.addLight(loaded:FindFirstChildWhichIsA("BasePart") or loaded.PrimaryPart :: BasePart, Palette.NeonWarm, 24, 1.8)
+		return loaded
+	end
+
 	local base = AssetFactory.createPart({
 		Name = "LampBase",
-		Size = Vector3.new(1.2, 8, 1.2),
-		Position = position + Vector3.new(0, 4, 0),
-		Color = Color3.fromRGB(45, 45, 50),
+		Size = Vector3.new(0.9, 7.5, 0.9),
+		Position = position + Vector3.new(0, 3.75, 0),
+		Color = Palette.Slate700,
+		Material = Enum.Material.Metal,
+	})
+	local arm = AssetFactory.createPart({
+		Name = "LampArm",
+		Size = Vector3.new(2.2, 0.35, 0.35),
+		CFrame = base.CFrame * CFrame.new(0.8, 3.5, 0),
+		Color = Palette.Slate700,
 		Material = Enum.Material.Metal,
 	})
 	local head = AssetFactory.createPart({
 		Name = "LampHead",
-		Size = Vector3.new(2.5, 0.6, 1.2),
-		Position = position + Vector3.new(0, 8.2, 0),
-		Color = Color3.fromRGB(255, 240, 200),
+		Size = Vector3.new(1.8, 0.55, 1.1),
+		CFrame = arm.CFrame * CFrame.new(1.1, 0.2, 0),
+		Color = Palette.NeonWarm,
 		Material = Enum.Material.Neon,
 		CanCollide = false,
 	})
-	local light = Instance.new("PointLight")
-	light.Brightness = 1.5
-	light.Range = 22
-	light.Color = Color3.fromRGB(255, 230, 180)
-	light.Parent = head
+	PropDetail.addLight(head, Palette.NeonWarm, 26, 2)
+	PropDetail.addBaseTrim(base.CFrame, 0.7, parent)
 
 	local model = AssetFactory.createModel("StreetLamp", base, parent)
+	arm.Parent = model
 	head.Parent = model
 	return model
 end
 
---- Creates a stylized tree.
+--- Creates a detailed stylized tree.
 --- @param position Vector3
 --- @param parent Instance
 --- @return Model
 function AssetFactory.createTree(position: Vector3, parent: Instance): Model
 	local trunk = AssetFactory.createPart({
 		Name = "Trunk",
-		Size = Vector3.new(1.8, 7, 1.8),
-		Position = position + Vector3.new(0, 3.5, 0),
-		Color = Color3.fromRGB(86, 52, 30),
+		Size = Vector3.new(1.4, 6.5, 1.4),
+		Position = position + Vector3.new(0, 3.25, 0),
+		Color = Palette.Wood,
 		Material = Enum.Material.Wood,
 	})
-	local foliage = AssetFactory.createPart({
-		Name = "Foliage",
-		Size = Vector3.new(7, 7, 7),
-		Position = position + Vector3.new(0, 9, 0),
-		Color = Color3.fromRGB(52, 120, 55),
-		Material = Enum.Material.Grass,
-		Shape = Enum.PartType.Ball,
-	})
+	MeshLibrary.applyMesh(trunk, 7430071019, Vector3.new(1.2, 6, 1.2))
+
 	local model = AssetFactory.createModel("Tree", trunk, parent)
-	foliage.Parent = model
+	for i = 1, 3 do
+		local foliage = AssetFactory.createPart({
+			Name = "Foliage" .. i,
+			Size = Vector3.new(5.5, 5.5, 5.5),
+			Position = position + Vector3.new((i - 2) * 1.2, 8 + i * 0.5, (i - 2) * 0.8),
+			Color = i == 2 and Palette.Grass or Palette.GrassDark,
+			Material = Enum.Material.Grass,
+			Shape = Enum.PartType.Ball,
+			CanCollide = false,
+			Parent = model,
+		})
+	end
 	return model
 end
 
@@ -202,7 +225,9 @@ function AssetFactory.createFountain(position: Vector3, parent: Instance): Model
 
 	local model = AssetFactory.createModel("Fountain", basin, parent)
 	pillar.Parent = model
+	basin:SetAttribute("SideActivityId", "dance_fountain")
 	water.Parent = model
+	PropDetail.addPrompt(basin, "Dance", "Fountain")
 	return model
 end
 
@@ -230,6 +255,8 @@ function AssetFactory.createVendingMachine(position: Vector3, rotation: number, 
 		CanCollide = false,
 	})
 	body:SetAttribute("SideActivityId", "vending_snack")
+	PropDetail.addPrompt(body, "Buy", "Vending Machine")
+	PropDetail.addSign(body, "SNACKS", Enum.NormalId.Front)
 
 	local model = AssetFactory.createModel("VendingMachine", body, parent)
 	glass.Parent = model
@@ -257,6 +284,7 @@ function AssetFactory.createBell(position: Vector3, parent: Instance): Model
 		Shape = Enum.PartType.Ball,
 	})
 	bell:SetAttribute("Interactable", true)
+	PropDetail.addPrompt(bell, "Ring", "Bell")
 
 	local model = AssetFactory.createModel("BellTower", frame, parent)
 	bell.Parent = model
@@ -325,6 +353,7 @@ function AssetFactory.createLandmark(position: Vector3, name: string, parent: In
 		Material = Enum.Material.Marble,
 	})
 	monument:SetAttribute("SideActivityId", "visit_landmark")
+	PropDetail.addPrompt(monument, "Visit", name)
 
 	local model = AssetFactory.createModel(name .. "Landmark", pedestal, parent)
 	monument.Parent = model
@@ -382,6 +411,7 @@ function AssetFactory.createFlowerBed(position: Vector3, parent: Instance): Mode
 		Material = Enum.Material.Ground,
 	})
 	bed:SetAttribute("SideActivityId", "water_flowers")
+	PropDetail.addPrompt(bed, "Water", "Flower Bed")
 
 	for i = 1, 5 do
 		local flower = AssetFactory.createPart({
@@ -412,6 +442,7 @@ function AssetFactory.createLitter(position: Vector3, parent: Instance): Part
 		Material = Enum.Material.SmoothPlastic,
 	})
 	litter:SetAttribute("SideActivityId", "collect_litter")
+	PropDetail.addPrompt(litter, "Pick Up", "Litter")
 	litter.Parent = parent
 	return litter
 end
@@ -445,6 +476,7 @@ function AssetFactory.createMailbox(position: Vector3, parent: Instance): Model
 		Material = Enum.Material.Metal,
 	})
 	box:SetAttribute("SideActivityId", "deliver_mail")
+	PropDetail.addPrompt(box, "Deliver", "Mailbox")
 	return AssetFactory.createModel("Mailbox", box, parent)
 end
 
@@ -462,6 +494,7 @@ function AssetFactory.createDuckPond(position: Vector3, parent: Instance): Model
 		Transparency = 0.35,
 	})
 	pond:SetAttribute("SideActivityId", "feed_ducks")
+	PropDetail.addPrompt(pond, "Feed", "Ducks")
 
 	local dock = AssetFactory.createPart({
 		Name = "Dock",
