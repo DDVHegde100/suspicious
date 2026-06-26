@@ -58,6 +58,31 @@ CosmeticConfig.Items = {
 
 	-- Spawn Effects
 	{ Id = "spawn_flash", Name = "Flash Entrance", Category = "SpawnEffect", Rarity = "Rare", AssetId = 0, Price = 500 },
+	{ Id = "spawn_portal", Name = "Portal Arrival", Category = "SpawnEffect", Rarity = "Epic", AssetId = 0, Price = 1200 },
+
+	-- Victory Poses
+	{ Id = "pose_lean", Name = "Cool Lean", Category = "VictoryPose", Rarity = "Uncommon", AssetId = 0, Price = 300 },
+	{ Id = "pose_bow", Name = "Dramatic Bow", Category = "VictoryPose", Rarity = "Rare", AssetId = 0, Price = 600 },
+
+	-- Profile Banners
+	{ Id = "banner_city", Name = "City Skyline", Category = "ProfileBanner", Rarity = "Common", AssetId = 0, Price = 150 },
+	{ Id = "banner_neon", Name = "Neon Nights", Category = "ProfileBanner", Rarity = "Epic", AssetId = 0, Price = 900 },
+
+	-- Player Cards
+	{ Id = "card_gold", Name = "Gold Card", Category = "PlayerCard", Rarity = "Legendary", AssetId = 0, Price = 2000 },
+	{ Id = "card_silver", Name = "Silver Card", Category = "PlayerCard", Rarity = "Rare", AssetId = 0, Price = 450 },
+
+	-- Idle Animations
+	{ Id = "idle_checkwatch", Name = "Check Watch", Category = "IdleAnimation", Rarity = "Uncommon", AssetId = 0, Price = 200 },
+	{ Id = "idle_lookaround", Name = "Look Around", Category = "IdleAnimation", Rarity = "Common", AssetId = 0, Price = 100 },
+
+	-- Trophy Room
+	{ Id = "trophy_glass_case", Name = "Glass Trophy Case", Category = "TrophyRoom", Rarity = "Epic", AssetId = 0, Price = 800 },
+	{ Id = "trophy_pedestal", Name = "Golden Pedestal", Category = "TrophyRoom", Rarity = "Rare", AssetId = 0, Price = 550 },
+
+	-- Titles (cosmetic display)
+	{ Id = "title_suspicious", Name = "Title: Suspicious", Category = "Title", Rarity = "Uncommon", AssetId = 0, Price = 350 },
+	{ Id = "title_innocent", Name = "Title: Innocent", Category = "Title", Rarity = "Common", AssetId = 0, Price = 150 },
 
 	-- Seasonal (Battle Pass)
 	{ Id = "season1_banner", Name = "Spring Banner", Category = "ProfileBanner", Rarity = "Epic", Season = "Season1_Spring", BattlePassTier = 10 },
