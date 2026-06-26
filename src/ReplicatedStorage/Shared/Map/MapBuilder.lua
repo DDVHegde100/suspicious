@@ -10,6 +10,8 @@ local Constants = require(script.Parent.Parent.Constants)
 local AssetFactory = require(script.Parent.AssetFactory)
 local DistrictDefinitions = require(script.Parent.DistrictDefinitions)
 local MapModule = require(script.Parent.MapModule)
+local Palette = require(script.Parent.ColorPalette)
+local PropDetail = require(script.Parent.PropDetail)
 
 local MapBuilder = {}
 
@@ -121,17 +123,35 @@ end
 --- Builds ground tile for a district.
 --- @param origin Vector3
 --- @param size Vector3
---- @param color Color3
+--- @param districtName string
 --- @param parent Instance
-function MapBuilder._buildGround(origin: Vector3, size: Vector3, color: Color3, parent: Instance)
+function MapBuilder._buildGround(origin: Vector3, size: Vector3, districtName: string, parent: Instance)
+	local color = Palette.DistrictGround[districtName] or Palette.Stone
+	local material = if districtName == "Plaza" or districtName == "Market" then Enum.Material.Slate else Enum.Material.Grass
 	AssetFactory.createPart({
 		Name = "Ground",
 		Size = Vector3.new(size.X, 1, size.Z),
 		Position = origin + Vector3.new(0, -0.5, 0),
 		Color = color,
-		Material = Enum.Material.Grass,
+		Material = material,
 		Parent = parent,
 	})
+end
+
+--- Adds plaza paver detail at origin.
+--- @param origin Vector3
+--- @param parent Instance
+function MapBuilder._buildPlazaPavers(origin: Vector3, parent: Instance)
+	local paverFolder = Instance.new("Folder")
+	paverFolder.Name = "Pavers"
+	paverFolder.Parent = parent
+	for x = -35, 35, 5 do
+		for z = -35, 35, 5 do
+			if math.abs(x) > 8 or math.abs(z) > 8 then
+				PropDetail.createPaver(origin + Vector3.new(x, 0.02, z), Vector3.new(4.8, 0.2, 4.8), paverFolder)
+			end
+		end
+	end
 end
 
 --- Builds a single district module.
@@ -148,7 +168,10 @@ function MapBuilder.buildDistrict(def: any, parent: Instance): Model
 	local folders = MapBuilder._createFolders(model)
 
 	-- Ground
-	MapBuilder._buildGround(def.Origin, def.ZoneSize, def.ThemeColor, model)
+	MapBuilder._buildGround(def.Origin, def.ZoneSize, def.District, model)
+	if def.District == Constants.District.Plaza then
+		MapBuilder._buildPlazaPavers(def.Origin, model)
+	end
 
 	-- District zone
 	local zone = AssetFactory.createDistrictZone(def.Origin, def.ZoneSize, def.District, model)
@@ -187,7 +210,7 @@ function MapBuilder.buildBaseplate(parent: Instance)
 		Name = "CityBaseplate",
 		Size = Vector3.new(512, 1, 512),
 		Position = Vector3.new(0, -1.5, 0),
-		Color = Color3.fromRGB(55, 100, 55),
+		Color = Palette.GrassDark,
 		Material = Enum.Material.Grass,
 		Parent = parent,
 	})

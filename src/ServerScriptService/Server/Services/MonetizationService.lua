@@ -4,8 +4,10 @@
 ]]
 
 local MarketplaceService = game:GetService("MarketplaceService")
+local InsertService = game:GetService("InsertService")
 
 local CosmeticConfig = require(game.ReplicatedStorage.Shared.Config.CosmeticConfig)
+local MeshLibrary = require(game.ReplicatedStorage.Shared.Map.MeshLibrary)
 local RemoteRegistry = require(game.ReplicatedStorage.Shared.Network.RemoteRegistry)
 local ServiceLoader = require(script.Parent.Parent.ServiceLoader)
 
@@ -100,10 +102,49 @@ function MonetizationService:_applyCosmetic(player: Player, item: { any })
 		return
 	end
 
-	if item.Category == "Hat" and item.AssetId and item.AssetId > 0 then
-		local existing = character:FindFirstChild("CosmeticHat")
-		if existing then existing:Destroy() end
-		-- Asset application handled by designer-provided accessory templates in Studio
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not humanoid then
+		return
+	end
+
+	local assetId = item.AssetId or MeshLibrary.Cosmetics[item.Id]
+	if not assetId or assetId == 0 then
+		return
+	end
+
+	local categoryFolder = character:FindFirstChild("Cosmetics") or Instance.new("Folder")
+	categoryFolder.Name = "Cosmetics"
+	categoryFolder.Parent = character
+
+	for _, child in categoryFolder:GetChildren() do
+		if child:GetAttribute("Category") == item.Category then
+			child:Destroy()
+		end
+	end
+
+	local accessory = MeshLibrary.tryLoadModel(assetId)
+	if not accessory then
+		return
+	end
+
+	if accessory:IsA("Accessory") then
+		humanoid:AddAccessory(accessory)
+	elseif accessory:IsA("Model") then
+		accessory:SetAttribute("Category", item.Category)
+		for _, part in accessory:GetDescendants() do
+			if part:IsA("BasePart") then
+				part.Anchored = false
+				part.CanCollide = false
+			end
+		end
+		accessory.Parent = categoryFolder
+		local handle = accessory:FindFirstChild("Handle") or accessory.PrimaryPart
+		if handle and character:FindFirstChild("Head") then
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = character.Head
+			weld.Part1 = handle
+			weld.Parent = handle
+		end
 	end
 end
 

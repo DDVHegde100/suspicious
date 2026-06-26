@@ -1,6 +1,8 @@
 # Suspicious
 
-A production-quality social deduction party game for Roblox. 8–12 players compete each round: **Agents** complete secret missions while **Civilians** deduce who the Agents are.
+hey — this is **suspicious**, a social deduction party game for roblox. 8–12 players spawn into a detailed city. a few of you are secret *agents* with weird missions (stand under trees, walk backwards, ring bells, dodge cctv). everyone else is a *civilian* trying to spot who's acting off. wrong accusations help the agents. right ones take them out. there's side activities so everyone looks busy, emergency meetings, cosmetics, progression — the whole thing.
+
+**this readme is your install + test guide.** you'll also see a quick intro panel when you first join in-game. test mode is on by default (solo lobbies work). set `TestMode = false` in `GameConfig.lua` before you ship.
 
 ---
 

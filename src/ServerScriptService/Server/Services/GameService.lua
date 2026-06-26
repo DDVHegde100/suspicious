@@ -71,21 +71,21 @@ function GameService:_runLobbyLoop()
 			self:_broadcastState()
 
 			-- Wait for minimum players
-			while #Players:GetPlayers() < GameConfig.MinPlayers do
+			while #Players:GetPlayers() < GameConfig.getMinPlayers() do
 				task.wait(2)
 			end
 
 			-- Countdown
-			for i = GameConfig.LobbyCountdown, 1, -1 do
+			for i = GameConfig.getLobbyCountdown(), 1, -1 do
 				self._roundState.TimeRemaining = i
 				self:_broadcastState()
-				if #Players:GetPlayers() < GameConfig.MinPlayers then
+				if #Players:GetPlayers() < GameConfig.getMinPlayers() then
 					break
 				end
 				task.wait(1)
 			end
 
-			if #Players:GetPlayers() >= GameConfig.MinPlayers then
+			if #Players:GetPlayers() >= GameConfig.getMinPlayers() then
 				self:StartRound()
 			end
 		end
