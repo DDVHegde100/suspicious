@@ -1,6 +1,6 @@
 # Suspicious
 
-hey — this is **suspicious**, a social deduction party game for roblox. 8–12 players spawn into a detailed city. a few of you are secret *agents* with weird missions (stand under trees, walk backwards, ring bells, dodge cctv). everyone else is a *civilian* trying to spot who's acting off. wrong accusations help the agents. right ones take them out. there's side activities so everyone looks busy, emergency meetings, cosmetics, progression — the whole thing.
+ok so this among us type game called **sus** or smth idk, a social deduction party game for roblox. 8–12 players spawn into a detailed city. a few of you are secret *agents* with weird missions (stand under trees, walk backwards, ring bells, dodge cctv). everyone else is a *civilian* trying to spot who's acting off. wrong accusations help the agents. right ones take them out. there's side activities so everyone looks busy, emergency meetings, cosmetics, progression, the whole thing. if you know what to do to make this more interesting and stuff, we can do that, and feel free to change anything, add anything, or let me know what needs to be changed code wise to make stuff work if it doesnt. it should work on installation and import into roblox studio, but lmk if you need help. 
 
 **this readme is your install + test guide.** you'll also see a quick intro panel when you first join in-game. test mode is on by default (solo lobbies work). set `TestMode = false` in `GameConfig.lua` before you ship.
 
