@@ -60,6 +60,7 @@ function MapModule.register(model: Model)
 		Interactables = Constants.Tags.Interactable,
 		CCTVCameras = Constants.Tags.CCTVCamera,
 		SpawnPoints = Constants.Tags.SpawnPoint,
+		NPCs = Constants.Tags.NPCGuard,
 	}
 
 	for folderName, tag in tagMappings do
@@ -68,6 +69,16 @@ function MapModule.register(model: Model)
 			for _, child in folder:GetDescendants() do
 				if child:IsA("BasePart") then
 					CollectionService:AddTag(child, tag)
+				elseif child:IsA("Model") and folderName == "NPCs" then
+					CollectionService:AddTag(child, tag)
+				end
+			end
+			-- Tag direct model children in NPCs folder
+			if folderName == "NPCs" then
+				for _, child in folder:GetChildren() do
+					if child:IsA("Model") then
+						CollectionService:AddTag(child, tag)
+					end
 				end
 			end
 		end
