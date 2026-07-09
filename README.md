@@ -344,3 +344,5 @@ Before publishing:
 ## License
 
 All rights reserved. This codebase is provided for the Suspicious Roblox game project.
+\n\n---\n\n**Author:** [Dhruv Hegde](https://github.com/DDVHegde100) · CS @ University of Michigan\n
+**License:** [MIT](LICENSE)
